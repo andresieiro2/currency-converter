@@ -1,8 +1,10 @@
+
 import type { ApiResponse } from '../types'
+import { API_BASE_URL } from '../utils/constants'
 
 export const fetchCurrencies = async (apiKey: string): Promise<ApiResponse<string[]>> => {
   try {
-    const response = await fetch(`${import.meta.env.VITE_API_BASE_URL}/currencies?apikey=${apiKey}`)
+    const response = await fetch(`${API_BASE_URL}/currencies?apikey=${apiKey}`)
     if (!response.ok) {
       return { code: response.status, message: `Failed to fetch currencies: ${response.statusText}` }
     }
@@ -20,7 +22,7 @@ export const fetchCurrencies = async (apiKey: string): Promise<ApiResponse<strin
 export const fetchConversionRate = async (apiKey: string, fromCurrency: string, toCurrency: string, date?: string): Promise<ApiResponse<number>> => {
   try {
     const dateParam = date ? `&date=${date}` : ''
-    const response = await fetch(`${import.meta.env.VITE_API_BASE_URL}/latest?base_currency=${fromCurrency}&currencies=${toCurrency}&apikey=${apiKey}${dateParam}`)
+    const response = await fetch(`${API_BASE_URL}/latest?base_currency=${fromCurrency}&currencies=${toCurrency}&apikey=${apiKey}${dateParam}`)
     if (!response.ok) {
       return { code: response.status, message: `Failed to fetch conversion rate: ${response.statusText}` }
     }

@@ -1,5 +1,7 @@
+
 import { fetchCurrencies, fetchConversionRate } from '../services/currency'
 import { useCurrency } from '../contexts/CurrencyContext'
+import { API_KEY } from '../utils/constants'
 
 export const useCurrencyApi = () => {
   const { setLoading } = useCurrency()
@@ -7,7 +9,7 @@ export const useCurrencyApi = () => {
   const loadCurrencies = async () => {
     setLoading(true)
     try {
-      const result = await fetchCurrencies(import.meta.env.VITE_CURRENCY_API_KEY)
+      const result = await fetchCurrencies(API_KEY)
       if ('data' in result) {
         return { currencies: result.data, error: '' }
       } else {
@@ -21,7 +23,7 @@ export const useCurrencyApi = () => {
   const convert = async (fromCurrency: string, toCurrency: string, amount: number, date?: string) => {
     setLoading(true)
     try {
-      const result = await fetchConversionRate(import.meta.env.VITE_CURRENCY_API_KEY, fromCurrency, toCurrency, date)
+      const result = await fetchConversionRate(API_KEY, fromCurrency, toCurrency, date)
       if ('data' in result) {
         const rate = result.data
         const converted = (amount * rate).toFixed(2)
