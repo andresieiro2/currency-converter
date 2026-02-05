@@ -1,10 +1,10 @@
 
 import { fetchCurrencies, fetchConversionRate } from '../services/currency'
-import { useCurrency } from '../contexts/CurrencyContext'
+import { useCurrencyContext } from '../contexts/useCurrencyContext'
 import { API_KEY } from '../utils/constants'
 
 export const useCurrencyApi = () => {
-  const { setLoading } = useCurrency()
+  const { setLoading } = useCurrencyContext()
 
   const loadCurrencies = async () => {
     setLoading(true)

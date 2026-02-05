@@ -1,6 +1,6 @@
 
 import type { ApiResponse } from '../types'
-import { API_BASE_URL } from '../utils/constants'
+import { API_BASE_URL, HISTORICAL_RATES, LATEST_RATES } from '../utils/constants'
 
 export const fetchCurrencies = async (apiKey: string): Promise<ApiResponse<string[]>> => {
   try {
@@ -14,7 +14,7 @@ export const fetchCurrencies = async (apiKey: string): Promise<ApiResponse<strin
     } else {
       return { code: 500, message: 'Invalid response format' }
     }
-  } catch (err) {
+  } catch {
     return { code: 500, message: 'Network error while fetching currencies' }
   }
 }
@@ -22,7 +22,9 @@ export const fetchCurrencies = async (apiKey: string): Promise<ApiResponse<strin
 export const fetchConversionRate = async (apiKey: string, fromCurrency: string, toCurrency: string, date?: string): Promise<ApiResponse<number>> => {
   try {
     const dateParam = date ? `&date=${date}` : ''
-    const response = await fetch(`${API_BASE_URL}/latest?base_currency=${fromCurrency}&currencies=${toCurrency}&apikey=${apiKey}${dateParam}`)
+    const service = date ? HISTORICAL_RATES : LATEST_RATES;
+
+    const response = await fetch(`${API_BASE_URL}/${service}?base_currency=${fromCurrency}&currencies=${toCurrency}&apikey=${apiKey}${dateParam}`)
     if (!response.ok) {
       return { code: response.status, message: `Failed to fetch conversion rate: ${response.statusText}` }
     }
@@ -32,7 +34,7 @@ export const fetchConversionRate = async (apiKey: string, fromCurrency: string, 
     } else {
       return { code: 500, message: 'Invalid response format' }
     }
-  } catch (err) {
+  } catch {
     return { code: 500, message: 'Network error while fetching conversion rate' }
   }
 }

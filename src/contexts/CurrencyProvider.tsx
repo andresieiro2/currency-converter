@@ -1,15 +1,6 @@
-import { createContext, useContext, useState } from 'react'
-import type { CurrencyContextType, CurrencyProviderProps } from '../types'
-
-const CurrencyContext = createContext<CurrencyContextType | undefined>(undefined)
-
-export const useCurrency = () => {
-  const context = useContext(CurrencyContext)
-  if (!context) {
-    throw new Error('useCurrency must be used within a CurrencyProvider')
-  }
-  return context
-}
+import { useState } from 'react'
+import type { CurrencyProviderProps } from '../types'
+import { CurrencyContext } from './CurrencyContext'
 
 export const CurrencyProvider = ({ children }: CurrencyProviderProps) => {
   const [currencies, setCurrencies] = useState<string[]>([])

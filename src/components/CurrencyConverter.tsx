@@ -7,7 +7,7 @@ import ConvertButton from './ConvertButton'
 import SwapButton from './SwapButton'
 import Result from './Result'
 import ErrorMessage from './ErrorMessage'
-import { useCurrency } from '../contexts/CurrencyContext'
+import { useCurrencyContext } from '../contexts/useCurrencyContext'
 import { useCurrencyApi } from '../hooks/useCurrencyApi'
 import { US_DOLLAR, EURO } from '../utils/constants'
 
@@ -96,11 +96,13 @@ export default function CurrencyConverter() {
     setDate,
     setResult,
     setError
-  } = useCurrency()
+  } = useCurrencyContext()
 
   const { loadCurrencies, convert } = useCurrencyApi()
 
   useEffect(() => {
+    if(currencies && currencies.length > 0) return;
+
     loadCurrencies().then(data => {
       if (data.error) {
         setError(data.error)
@@ -119,7 +121,7 @@ export default function CurrencyConverter() {
       setFromCurrency(US_DOLLAR)
       setToCurrency(EURO)
     })
-  }, [])
+  }, [currencies, setCurrencies, setError, setFromCurrency, setToCurrency, loadCurrencies])
 
   const handleSwap = () => {
     setFromCurrency(toCurrency)
